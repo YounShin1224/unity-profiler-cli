@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/YounShin1224/unity-profiler-cli/blob/main/docs/schemas/rpc-response.schema.json",
+  "title": "UnityProfilerCli RPC / CLI Response Envelope (apiVersion 2.0)",
+  "type": "object",
+  "required": ["ok", "apiVersion", "status"],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "apiVersion": { "type": "string", "const": "2.0" },
+    "command": { "type": "string" },
+    "status": { "type": "string", "enum": ["completed", "running", "pending", "failed", "cancelled"] },
+    "jobId": { "type": "string" },
+    "error": { "type": "string" },
+    "details": { "type": "object" },
+    "data": {}
+  }
+}

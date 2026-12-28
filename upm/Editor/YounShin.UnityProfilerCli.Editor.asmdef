@@ -1,0 +1,24 @@
+{
+  "name": "YounShin.UnityProfilerCli.Editor",
+  "rootNamespace": "YounShin.UnityProfilerCli.Editor",
+  "references": [
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.inputsystem",
+      "expression": "1.0.0",
+      "define": "UPC_HAS_INPUT_SYSTEM"
+    }
+  ],
+  "noEngineReferences": false
+}

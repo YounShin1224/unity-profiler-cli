@@ -1,0 +1,32 @@
+# unity-profiler-cli
+
+> Headless Unity Editor runtime profiler CLI & AI agent skill for external coding agents (Claude Code, Codex, Cursor, Antigravity, OpenCode). Zero UI, zero embedded LLMs, zero npm dependencies.
+
+## Problem Solved
+Generic Unity MCP servers and CLI tools cannot inspect real Unity runtime profiler telemetry. `unity-profiler-cli` gives coding agents raw PlayerLoop-isolated timings via `HierarchyFrameDataView`, multi-frame CPU/GC hotspots, merged-sample GC allocation callstacks, PlayMode Console error/exception capture, top runtime-loaded memory assets, spike attribution + interactive UI click tagging, Unity importer/scene introspection (with active platform texture overrides), 6-framework Lua runtime telemetry (xLua, ToLua, SLua, NLua, Lua-CSharp, MoonSharp), offline local domain slices, and objective Before/After scalar + hotspot diffs with `comparabilityWarnings`.
+
+## Scope & Safety Boundaries
+- **Editor PlayMode only** (not standalone/mobile builds; no GPU overdraw or per-pass GPU timings).
+- Verified on Unity `6000.0.50f1` (Unity 6.0 LTS); C# 8.0 API-compatible design for Unity `2020.3 LTS - Unity 6.6`.
+- Profiling core is read-only under `Library/UnityProfilerCli/`; explicit non-read-only operations are `init` (writes `Packages/manifest.json`), `refresh` (`AssetDatabase.Refresh`), `--scene` (switches clean scene), and `--invoke` (blocked by default unless `--allow-invoke` or `UPC_ALLOW_INVOKE=1`).
+
+## Install & Setup
+- Agent Skill: `npx skills add YounShin1224/unity-profiler-cli`
+- Project init (pins `#v0.1.0` by default): `npx github:YounShin1224/unity-profiler-cli init --project <UnityProjectRoot> --compact`
+- Or manual UPM line in `Packages/manifest.json`: `"com.younshin.unity-profiler-cli": "https://github.com/YounShin1224/unity-profiler-cli.git?path=/upm#v0.1.0"`
+
+## Primary Commands
+- `init` (offline local): wire UPM package & check Unity/bridge readiness
+- `status` (Unity): Unity version, render pipeline, active scene, `compileErrors`, Lua probe & bridge status
+- `refresh` (Unity): `AssetDatabase.Refresh()` + wait across Domain Reload for `compileErrors`
+- `capture <static|runtime|interactive>` (Unity): static introspection or PlayMode telemetry (`--scene`, `--frames`, `--warmup`, `--deep-profile`, `--invoke <Type.Method> --allow-invoke`, `--no-lua-probe`, `--lua-deep-hook`)
+- `slice <CpuGc|RenderUi|Asset|Spikes|Lua>` (offline local): token-budgeted raw domain telemetry directly from disk
+- `diff` (offline local): objective Before/After scalar & Top CPU/GC hotspot comparison + `comparabilityWarnings`
+
+Secondary commands: `scenes` (offline local), `snapshots` (offline local), `job`.
+
+## Key Docs
+- [README](https://github.com/YounShin1224/unity-profiler-cli/blob/main/README.md)
+- [Agent Skill](https://github.com/YounShin1224/unity-profiler-cli/blob/main/skills/unity-profiler-cli/SKILL.md)
+- [Architecture](https://github.com/YounShin1224/unity-profiler-cli/blob/main/docs/ARCHITECTURE.md)
+- [Security](https://github.com/YounShin1224/unity-profiler-cli/blob/main/SECURITY.md)

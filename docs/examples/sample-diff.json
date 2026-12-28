@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "apiVersion": "2.0",
+  "command": "diff",
+  "status": "completed",
+  "jobId": "",
+  "error": "",
+  "data": {
+    "beforeSnapshotId": "202612281753",
+    "afterSnapshotId": "202612281753_2",
+    "noiseBandPct": 8,
+    "comparabilityWarnings": [
+      "deepProfileEnabled differs (false vs true); timings may not be directly comparable."
+    ],
+    "playerLoopMedianMs": {
+      "before": 0.06,
+      "after": 0.07,
+      "delta": 0.01,
+      "deltaPct": 16.67,
+      "beyondNoiseBand": true
+    },
+    "playerLoopP95Ms": {
+      "before": 0.14,
+      "after": 0.2,
+      "delta": 0.06,
+      "deltaPct": 42.86,
+      "beyondNoiseBand": true
+    },
+    "gcAllocAvgKB": {
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "deltaPct": null,
+      "beyondNoiseBand": false
+    },
+    "batchesAvg": {
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "deltaPct": null,
+      "beyondNoiseBand": false
+    },
+    "drawCallsAvg": {
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "deltaPct": null,
+      "beyondNoiseBand": false
+    },
+    "textureMemoryMB": {
+      "before": 34.61,
+      "after": 34.61,
+      "delta": 0,
+      "deltaPct": 0,
+      "beyondNoiseBand": false
+    },
+    "totalUsedMemoryMB": {
+      "before": 295.67,
+      "after": 278.38,
+      "delta": -17.29,
+      "deltaPct": -5.85,
+      "beyondNoiseBand": false
+    },
+    "luaBridgeAvgMs": {
+      "before": null,
+      "after": null,
+      "delta": null,
+      "deltaPct": null,
+      "beyondNoiseBand": false
+    },
+    "luaMemoryAvgKB": {
+      "before": null,
+      "after": null,
+      "delta": null,
+      "deltaPct": null,
+      "beyondNoiseBand": false
+    },
+    "redundantRaycastsBefore": 0,
+    "redundantRaycastsAfter": 0,
+    "assetFindingsBefore": 0,
+    "assetFindingsAfter": 0,
+    "nonStaticCandidatesBefore": 0,
+    "nonStaticCandidatesAfter": 0,
+    "instancingOpportunitiesBefore": 0,
+    "instancingOpportunitiesAfter": 0,
+    "spikeCountBefore": 0,
+    "spikeCountAfter": 0,
+    "runtimeErrorCountBefore": 0,
+    "runtimeErrorCountAfter": 0,
+    "topCpuHotspotDiff": [
+      {
+        "name": "GfxDeviceD3D11.RefreshSafeFrame",
+        "before": 0.109,
+        "after": 0.075,
+        "delta": -0.034
+      }
+    ],
+    "topGcHotspotDiff": [],
+    "summary": "PlayerLoopMedianMs: 0.06ms -> 0.07ms (+16.7%); GcAllocAvgKB: 0.00KB -> 0.00KB; BatchesAvg: 0.00 -> 0.00; TextureMemoryMB: 34.61MB -> 34.61MB (0.0%); [COMPARABILITY WARNING: 1 capture condition mismatch(es)]"
+  }
+}

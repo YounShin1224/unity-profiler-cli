@@ -1,0 +1,40 @@
+{
+  "name": "com.younshin.unity-profiler-cli",
+  "version": "0.1.0",
+  "displayName": "Unity Profiler CLI",
+  "description": "Zero-UI headless Unity Editor runtime profiler CLI for external AI coding agents — PlayerLoop timing via HierarchyFrameDataView, multi-frame hotspots, GC managed callstacks, spike attribution, scene/asset introspection, and 6-framework Lua runtime telemetry (C# 8.0, Unity 2020.3 LTS - Unity 6.6).",
+  "unity": "2020.3",
+  "license": "MIT",
+  "keywords": [
+    "unity",
+    "profiler",
+    "performance",
+    "telemetry",
+    "cli",
+    "headless",
+    "ai-agent",
+    "claude-code",
+    "gc",
+    "lua",
+    "diagnostics"
+  ],
+  "author": {
+    "name": "YounShin",
+    "url": "https://github.com/YounShin1224"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YounShin1224/unity-profiler-cli.git"
+  },
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.0.2",
+    "com.unity.ugui": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Lua Runtime Probe (Optional)",
+      "description": "Zero-dependency optional multi-framework reflection bridge (xLua / ToLua / SLua / NLua / Lua-CSharp / MoonSharp) to sample Lua VM memory and optional hotspots.",
+      "path": "Samples~/LuaRuntimeProbe"
+    }
+  ]
+}

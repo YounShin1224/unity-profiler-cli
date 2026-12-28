@@ -1,0 +1,37 @@
+{
+  "name": "unity-profiler-cli",
+  "version": "0.1.0",
+  "description": "Headless Unity Editor runtime profiler CLI & AI agent skill — PlayerLoop timing via HierarchyFrameDataView, multi-frame hotspots, GC allocation callstacks, spike attribution, scene/asset introspection, and 6-framework Lua runtime telemetry.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "unity-profiler-cli": "./upm/Tools~/cli/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test upm/Tools~/cli/test.mjs",
+    "verify": "node scripts/verify-package.mjs"
+  },
+  "keywords": [
+    "unity",
+    "unity3d",
+    "unity-profiler",
+    "profiler",
+    "performance",
+    "cli",
+    "headless",
+    "ai-agent",
+    "claude-code",
+    "agent-skill",
+    "gc",
+    "lua"
+  ],
+  "author": "YounShin <https://github.com/YounShin1224>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YounShin1224/unity-profiler-cli.git"
+  },
+  "homepage": "https://github.com/YounShin1224/unity-profiler-cli#readme"
+}

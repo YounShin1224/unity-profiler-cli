@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cli-and-package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run zero-dependency CLI unit tests
+        run: npm test
+
+      - name: Verify UPM package integrity (.meta, unique GUIDs, Skill sync)
+        run: npm run verify
+
+  # Unity Editor C# compilation & EditMode/PlayMode tests require a licensed Unity Editor runner
+  # (not enabled on public GitHub-hosted runners without UNITY_LICENSE secret).
+  # Local verification command:
+  #   "<Unity.exe>" -batchmode -projectPath "<HostProject>" -runTests -testPlatform EditMode -testResults "results.xml" -logFile "editor_test.log"

@@ -1,0 +1,72 @@
+-- Optional helper module for manual low-overhead Lua Profiler markers (zero debug.sethook distortion).
+-- Compatible with xLua (CS.UnityEngine...), ToLua/SLua (UnityEngine...), and NLua (luanet.import_type).
+-- NOTE: M.sample is intended for synchronous, non-yielding Lua functions only.
+--       Do NOT wrap coroutine.yield() calls inside M.sample (yield across pcall fails on Lua 5.1/LuaJIT
+--       and leaves Unity Profiler BeginSample/EndSample unbalanced across frames).
+-- NOTE: M.memory_kb() is ONLY for native C Lua/LuaJIT VMs (xLua / ToLua / SLua / NLua).
+--       Do NOT call M.memory_kb() on pure-C# VMs (Lua-CSharp calls .NET GC.Collect() on collectgarbage("count"),
+--       and MoonSharp returns nil). Set M.enable_memory_kb = false to disable it explicitly if needed.
+-- Usage in your Lua framework Update / UI dispatcher:
+--   local upc = require("lua_profiler_hook")
+--   upc.sample("BagPanel", "Refresh", function() ... end)
+
+local function resolve_profiler()
+    if CS and CS.UnityEngine and CS.UnityEngine.Profiling and CS.UnityEngine.Profiling.Profiler then
+        return CS.UnityEngine.Profiling.Profiler
+    end
+    if UnityEngine and UnityEngine.Profiling and UnityEngine.Profiling.Profiler then
+        return UnityEngine.Profiling.Profiler
+    end
+    if luanet and type(luanet.import_type) == "function" then
+        local ok, p = pcall(luanet.import_type, "UnityEngine.Profiling.Profiler")
+        if ok and p then
+            return p
+        end
+    end
+    return nil
+end
+
+local Profiler = resolve_profiler()
+local M = {
+    enable_memory_kb = true
+}
+
+local function finish_sample(prof, ok, ...)
+    prof.EndSample()
+    if not ok then
+        error(..., 2)
+    end
+    return ...
+end
+
+function M.sample(moduleName, funcName, fn, ...)
+    local prof = Profiler
+    if not prof then
+        prof = resolve_profiler()
+        Profiler = prof
+    end
+    if prof then
+        prof.BeginSample("Lua:" .. tostring(moduleName) .. ":" .. tostring(funcName))
+        return finish_sample(prof, pcall(fn, ...))
+    end
+    return fn(...)
+end
+
+function M.memory_kb()
+    if not M.enable_memory_kb then
+        return nil
+    end
+    -- MoonSharp (Lua 5.2 pure C# VM) lacks debug.sethook and collectgarbage("count") returns nil.
+    if _VERSION == "Lua 5.2" and not (debug and debug.sethook) then
+        return nil
+    end
+    if type(collectgarbage) == "function" then
+        local kb = collectgarbage("count")
+        if type(kb) == "number" then
+            return kb
+        end
+    end
+    return nil
+end
+
+return M
