@@ -122,6 +122,10 @@ Unity EditMode & PlayMode tests (`upm/Tests/Editor/`) run locally via `-batchmod
 
 If `unity-profiler-cli` helped your AI coding agent catch a real Unity bottleneck faster, please consider giving the repository a **Star** on GitHub!
 
+## Maintenance Status
+
+This repository is maintained on a best-effort, low-frequency basis as a self-contained open-source tool. Feel free to **fork** it and build your own extensions under the [MIT License](LICENSE) (keeping the original copyright notice); focused PRs are also welcome as time permits.
+
 ## License
 
 [MIT](LICENSE)

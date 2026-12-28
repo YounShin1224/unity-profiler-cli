@@ -50,6 +50,10 @@ npx github:YounShin1224/unity-profiler-cli capture runtime --project /path/to/Un
 
 如果 `unity-profiler-cli` 帮你和你的 AI 更快定位到了 Unity 性能瓶颈，欢迎随手点个 **Star** 支持一下！
 
+## 维护说明
+
+本项目作为功能闭环的开源工具，目前处于按需、低频维护状态。欢迎在 [MIT 许可](LICENSE) 下自由 **Fork** 进行二次开发或扩展（保留原版权声明即可）；如有聚焦的 PR，会在空闲时审阅。
+
 ## 许可
 
 [MIT](LICENSE)
